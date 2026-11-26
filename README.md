@@ -77,11 +77,11 @@ sent when a game starts and when it ends; see the `track(...)` calls in `src/mai
 
 The game has a modern casual look, in CSS only:
 
-- **Background:** a living sky with drifting clouds and rolling hills.
+- **Background:** a sky with still clouds and rolling hills.
 - **Board:** a frosted tray.
 - **Tiles:** glossy 3D candy tiles with a top gloss, thickness and drop shadow. They lift on hover, bob and glow when selected, and pop with a sparkle ring when matched.
-- **HUD:** pill counters, a striped candy timer that throbs red when time is short, and round glossy buttons.
+- **HUD:** pill counters, a striped timer that throbs red when time is short, and round buttons with line icons (`src/ui/icons.js`).
 - **Combo:** big outlined combo text.
-- **Cards:** bouncy title and result cards with a rainbow edge and a shine-sweep button.
+- **Cards:** title and result cards that rise in once, with a solid green button on a hard ledge.
 
 Light and dark themes are both covered, and `prefers-reduced-motion` turns the animation off.

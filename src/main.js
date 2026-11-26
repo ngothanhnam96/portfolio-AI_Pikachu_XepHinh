@@ -3,6 +3,7 @@
 import { Game } from "./core/game.js";
 import { ANIMALS } from "./core/tiles.js";
 import { isMuted, isMusicOn, playMusic, setMusic, setMuted, sfx, stopMusic } from "./ui/audio.js";
+import { icon } from "./ui/icons.js";
 import { sceneFor } from "./ui/scenes.js";
 import { load, save } from "./ui/storage.js";
 import { initAnalytics, track } from "./ui/analytics.js";
@@ -179,7 +180,7 @@ function showScene() {
   sceneLevel = game.level;
   const scene = sceneFor(game.level);
   ui.sceneArt.innerHTML = scene.svg;
-  ui.sceneCaption.textContent = `🖼️ ${scene.name}`;
+  ui.sceneCaption.innerHTML = `${icon("image", 16)} ${scene.name}`;
 }
 
 function syncMusic() {
@@ -222,6 +223,13 @@ function updateTimer() {
   }
 }
 
+/** Put a line icon in a button, only touching the DOM when it changes. */
+function setIcon(button, name) {
+  if (button.dataset.icon === name) return;
+  button.dataset.icon = name;
+  button.innerHTML = icon(name);
+}
+
 function updateHud() {
   ui.level.textContent = game.level;
   ui.score.textContent = game.score.toLocaleString("vi-VN");
@@ -231,10 +239,10 @@ function updateHud() {
   ui.hintButton.disabled = game.hintsLeft === 0;
   ui.shuffleButton.disabled = game.shufflesLeft === 0;
   ui.gravity.textContent = GRAVITY_LABELS[game.config.gravity];
-  ui.soundButton.textContent = isMuted() ? "🔇" : "🔊";
+  setIcon(ui.soundButton, isMuted() ? "mute" : "volume");
   ui.musicButton.classList.toggle("off", !isMusicOn());
   ui.musicButton.setAttribute("aria-pressed", String(isMusicOn()));
-  ui.pauseButton.textContent = game.state === "paused" ? "▶" : "⏸";
+  setIcon(ui.pauseButton, game.state === "paused" ? "play" : "pause");
   ui.board.classList.toggle("paused", game.state === "paused");
   syncMusic();
 }
@@ -372,7 +380,7 @@ function toggleMusic() {
   sfx.unlock();
   setMusic(!isMusicOn());
   save("music", isMusicOn());
-  toast(isMusicOn() ? "🎵 Bật nhạc nền" : "Tắt nhạc nền");
+  toast(isMusicOn() ? "Bật nhạc nền" : "Tắt nhạc nền");
   updateHud();
 }
 
@@ -405,7 +413,7 @@ function nextLevel() {
   showScene();
   layout();
   updateHud();
-  if (game.config.hints > hintsBefore) toast(`💡 Màn khó hơn — bạn có ${game.config.hints} lượt gợi ý`);
+  if (game.config.hints > hintsBefore) toast(`Màn khó hơn — bạn có ${game.config.hints} lượt gợi ý`);
 }
 
 function onGameOver(event) {
@@ -416,11 +424,11 @@ function onGameOver(event) {
   updateHud();
   render();
   openPanel(`
-    <div class="hero" aria-hidden="true">⏰</div>
-    <h2 id="overlay-title">Hết giờ!</h2>
+    <div class="hero hero-icon" aria-hidden="true">${icon("clock", 48)}</div>
+    <h2 id="overlay-title">Hết giờ</h2>
     <p>Bạn dừng ở màn ${event.level}</p>
     <div class="big">${event.score.toLocaleString("vi-VN")}</div>
-    <p class="${record ? "record" : ""}">${record ? "🏆 Kỷ lục mới!" : `Kỷ lục: ${best.toLocaleString("vi-VN")}`}</p>
+    <p class="${record ? "record" : ""}">${record ? "Kỷ lục mới" : `Kỷ lục: ${best.toLocaleString("vi-VN")}`}</p>
     <div class="buttons"><button class="button" data-action="restart">Chơi lại</button></div>`);
 }
 
@@ -467,7 +475,7 @@ function showLevelClear({ bonus, level }) {
   const upcoming = game.configFor(level + 1, preferredOrientation()).gravity;
   openPanel(`
     <div class="scene-thumb" aria-hidden="true">${sceneFor(level).svg}</div>
-    <h2 id="overlay-title">🎉 Hoàn thành màn ${level}!</h2>
+    <h2 id="overlay-title">Hoàn thành màn ${level}</h2>
     <p class="scene-name">Bức tranh: <strong>${sceneFor(level).name}</strong></p>
     <p>Thưởng thời gian: <strong>+${bonus.toLocaleString("vi-VN")}</strong></p>
     <div class="big">${game.score.toLocaleString("vi-VN")}</div>
