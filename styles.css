@@ -193,7 +193,16 @@ svg.i { flex: none; vertical-align: -0.2em; }
   transition: transform 0.16s ease-out;
   will-change: transform;
 }
+/* This used to be `outline: none`, which removed the focus ring from the one
+   control the whole game is played with — the global `button:focus-visible`
+   rule above was being cancelled for tiles specifically. A tile is a <button>
+   and the board is keyboard-playable, so there has to be an indicator.
+   The outline is dropped on .tile (it is a 1.5px-padded wrapper, so a ring
+   there floats off the artwork) and drawn on .tile-body instead, where the
+   visible tile actually is. That rule lives at the end of this file, with the
+   candy finish — see "focus ring" below for why it cannot live here. */
 .tile:focus-visible { outline: none; }
+
 
 .tile-body {
   display: grid;
@@ -389,7 +398,11 @@ svg.i { flex: none; vertical-align: -0.2em; }
   gap: 8px;
   padding: 6px 16px;
   border-radius: 999px;
-  background: rgb(0 0 0 / 0.5);
+  /* This sits on the revealed picture, which can be anything — the artwork is
+     the reward, so it is often bright. White on a 0.5 black plate over a pale
+     picture measures 3.98:1, under the 4.5:1 bar. At 0.72 it is 9.23:1, and
+     over a dark picture it was already fine either way. */
+  background: rgb(0 0 0 / 0.72);
   color: #fff;
   font-weight: 500;
   white-space: nowrap;
@@ -565,6 +578,17 @@ body::after {
   animation: selected-bob 1s ease-in-out infinite;
 }
 @keyframes selected-bob { 50% { transform: translateY(-7px) scale(1.08); } }
+
+/* focus ring — keyboard play.
+   This has to live down here rather than next to `.tile:focus-visible` up top,
+   because .tile-body is redefined in this section with a multi-layer 3D shadow.
+   A ring declared earlier still wins on specificity (0,3,0 over 0,1,0), so it
+   would replace the whole stack and flatten the tile for as long as it had
+   focus. Mirrored on the selected state's shape and keeping its depth layers,
+   in --ring so it reads as focus and not as selection. */
+.tile:focus-visible .tile-body {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ring), 0 6px 0 var(--tile-thick), 0 0 20px 4px color-mix(in srgb, var(--ring) 45%, transparent);
+}
 .tile.hint .tile-body { animation: hint-glow 0.9s ease-in-out infinite; }
 @keyframes hint-glow {
   50% { transform: scale(1.08) rotate(-3deg); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--hint), 0 0 26px 6px color-mix(in srgb, var(--hint) 60%, transparent), 0 4px 0 var(--tile-thick); }
@@ -634,4 +658,70 @@ body::after {
 
 @media (prefers-reduced-motion: reduce) {
   .timer-fill, .tile.selected .tile-body, .panel { animation: none !important; }
+}
+
+/* ================================================================= motion
+
+   One consolidated reduced-motion block, at the end of the file and with
+   !important, replacing three partial ones scattered above.
+
+   The reason it has to be here is a cascade bug those three had. The block
+   near the top says
+
+       .tile.hint .tile-body { animation: none; box-shadow: 0 0 0 4px var(--hint); }
+
+   but the candy-finish section further down says
+
+       .tile.hint .tile-body { animation: hint-glow 0.9s ease-in-out infinite; }
+
+   Identical specificity (0,3,0), and a media query adds none — so the later
+   rule won and the hint kept pulsing indefinitely for every user who had asked
+   the operating system for less motion. `selected-bob` and `throb` were in the
+   same position. The earlier blocks are honest about intent and simply could
+   not reach; being last and !important is what makes this one hold.
+
+   Two kinds of animation, handled differently:
+
+   - Decorative and infinite (hint-glow, selected-bob, throb) are switched off
+     outright, with a static substitute where the animation was carrying
+     meaning — the hint keeps a solid ring, so the help it gives survives.
+
+   - State-carrying and finite (vanish, candy-pop, sparkle, path-fade, reveal,
+     card-pop, combo, shake) end on `opacity: 0` or `scale(0.1)` and are held
+     there by `forwards`. Switching those off would leave matched tiles sitting
+     fully opaque and the path line drawn until main.js's timers remove the
+     nodes, so the duration is collapsed instead: the end state applies at once,
+     nothing travels, and nothing is left on screen that should be gone. */
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.selected .tile-body,
+  .timer.low .timer-fill {
+    animation: none !important;
+  }
+
+  /* The hint must still point somewhere, so it keeps a static ring. */
+  .tile.hint .tile-body {
+    animation: none !important;
+    box-shadow: 0 0 0 4px var(--hint), 0 6px 0 var(--tile-thick) !important;
+    transform: none !important;
+  }
+
+  .tile.wrong .tile-body,
+  .tile.removing .tile-body,
+  .tile.removing::after,
+  .path-layer polyline,
+  .combo.show,
+  .panel,
+  .board.revealed .scene-art {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .tile,
+  .tile-body,
+  .cursor-ghost,
+  .scene,
+  .scene-caption {
+    transition: none !important;
+  }
 }
