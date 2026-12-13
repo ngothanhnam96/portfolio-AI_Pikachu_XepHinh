@@ -111,3 +111,7 @@ level can always be finished.
 ## The match lands
 
 `src/ui/burst.js` draws on a canvas above the board: a spark runs the connecting line, stars and a ring burst from both animals (more as the combo grows), the points float up from the line, and six fireworks go off over an uncovered picture. The combo banner names the run. Reduced motion draws none of it; the line and the tile fade still show the match.
+
+## Result cards
+
+`src/ui/result.js` supplies both cards. A cleared level shows the picture, five hopping animals, then the time bonus, total and next gravity one row at a time while the numbers count up, under one fall of confetti. Time up shows the same animals dozing and stamps a new record. Reduced motion shows each card finished and still.

@@ -5,6 +5,7 @@ import { ANIMALS } from "./core/tiles.js";
 import { isMuted, isMusicOn, playMusic, setMusic, setMuted, sfx, stopMusic } from "./ui/audio.js";
 import { createBurst } from "./ui/burst.js";
 import { icon } from "./ui/icons.js";
+import { parade, settle } from "./ui/result.js";
 import { sceneFor } from "./ui/scenes.js";
 import { load, save } from "./ui/storage.js";
 import { initAnalytics, track } from "./ui/analytics.js";
@@ -432,12 +433,13 @@ function onGameOver(event) {
   updateHud();
   render();
   openPanel(`
-    <div class="hero hero-icon" aria-hidden="true">${icon("clock", 48)}</div>
+    ${parade(ANIMALS, event.level, false)}
     <h2 id="overlay-title">Hết giờ</h2>
     <p>Bạn dừng ở màn ${event.level}</p>
-    <div class="big">${event.score.toLocaleString("vi-VN")}</div>
-    <p class="${record ? "record" : ""}">${record ? "Kỷ lục mới" : `Kỷ lục: ${best.toLocaleString("vi-VN")}`}</p>
+    <div class="big" data-count="${event.score}">${event.score.toLocaleString("vi-VN")}</div>
+    ${record ? `<p class="record stamp">Kỷ lục mới</p>` : `<p>Kỷ lục: ${best.toLocaleString("vi-VN")}</p>`}
     <div class="buttons"><button class="button" data-action="restart">Chơi lại</button></div>`);
+  settle(ui.overlay, ui.panel, { party: record && event.score > 0 });
 }
 
 // Overlays ---------------------------------------------------------------------------------
@@ -450,6 +452,7 @@ function openPanel(html) {
 
 function closePanel() {
   ui.overlay.classList.remove("open");
+  ui.overlay.querySelector(".confetti")?.remove();
 }
 
 function showStart() {
@@ -483,12 +486,16 @@ function showLevelClear({ bonus, level }) {
   const upcoming = game.configFor(level + 1, preferredOrientation()).gravity;
   openPanel(`
     <div class="scene-thumb" aria-hidden="true">${sceneFor(level).svg}</div>
+    ${parade(ANIMALS, level, true)}
     <h2 id="overlay-title">Hoàn thành màn ${level}</h2>
     <p class="scene-name">Bức tranh: <strong>${sceneFor(level).name}</strong></p>
-    <p>Thưởng thời gian: <strong>+${bonus.toLocaleString("vi-VN")}</strong></p>
-    <div class="big">${game.score.toLocaleString("vi-VN")}</div>
-    <p>Màn tiếp theo: <strong>${GRAVITY_LABELS[upcoming]}</strong></p>
+    <dl class="tally">
+      <div style="--i:0"><dt>Thưởng thời gian</dt><dd data-count="${bonus}" data-prefix="+">+${bonus.toLocaleString("vi-VN")}</dd></div>
+      <div style="--i:1"><dt>Tổng điểm</dt><dd data-count="${game.score}">${game.score.toLocaleString("vi-VN")}</dd></div>
+      <div style="--i:2"><dt>Màn tiếp theo</dt><dd>${GRAVITY_LABELS[upcoming]}</dd></div>
+    </dl>
     <div class="buttons"><button class="button" data-action="next">Màn tiếp theo</button></div>`);
+  settle(ui.overlay, ui.panel, { party: true });
 }
 
 ui.panel.addEventListener("click", (event) => {
