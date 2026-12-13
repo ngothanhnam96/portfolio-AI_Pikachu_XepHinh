@@ -3,6 +3,7 @@
 import { Game } from "./core/game.js";
 import { ANIMALS } from "./core/tiles.js";
 import { isMuted, isMusicOn, playMusic, setMusic, setMuted, sfx, stopMusic } from "./ui/audio.js";
+import { createBurst } from "./ui/burst.js";
 import { icon } from "./ui/icons.js";
 import { sceneFor } from "./ui/scenes.js";
 import { load, save } from "./ui/storage.js";
@@ -57,6 +58,7 @@ const ui = {
 
 const game = new Game();
 const tileNodes = new Map(); // tile id → element
+const burst = createBurst($("burst"));
 const cursorGhost = Object.assign(document.createElement("div"), { className: "cursor-ghost" });
 cursorGhost.hidden = true;
 ui.board.append(cursorGhost);
@@ -107,6 +109,7 @@ function layout() {
   ui.pathLayer.setAttribute("viewBox", `0 0 ${pixelWidth} ${pixelHeight}`);
   ui.pathLayer.setAttribute("width", pixelWidth);
   ui.pathLayer.setAttribute("height", pixelHeight);
+  burst.resize(pixelWidth, pixelHeight);
   Object.assign(ui.scene.style, {
     left: `${size}px`,
     top: `${size}px`,
@@ -192,6 +195,7 @@ function clearBoard() {
   for (const node of tileNodes.values()) node.remove();
   tileNodes.clear();
   ui.pathLayer.replaceChildren();
+  burst.reset();
   hintPair = null;
 }
 
@@ -263,6 +267,8 @@ function showCombo(text) {
   ui.combo.classList.add("show");
 }
 
+const praise = (combo) => (combo >= 10 ? "Đỉnh cao" : combo >= 6 ? "Siêu quá" : combo >= 3 ? "Tuyệt vời" : "Combo");
+
 function shake(cell) {
   const node = tileNodes.get(game.board.tileAt(cell.r, cell.c));
   if (!node) return;
@@ -294,6 +300,7 @@ function select(r, c) {
 function onMatch(event) {
   hintPair = null;
   drawPath(event.path);
+  burst.match(event.path, size, event);
   for (const id of event.ids) {
     const node = tileNodes.get(id);
     if (!node) continue;
@@ -305,7 +312,7 @@ function onMatch(event) {
     }, REMOVE_MS);
   }
   sfx.match(event.combo);
-  if (event.combo > 1) showCombo(`Combo ×${event.combo}  +${event.points}`);
+  if (event.combo > 1) showCombo(`${praise(event.combo)} ×${event.combo}`);
 
   // Let the line show between the original positions before tiles slide or reshuffle.
   const settle = event.gravityMoved || event.shuffled ? SETTLE_MS : 0;
@@ -324,6 +331,7 @@ function onMatch(event) {
     setTimeout(() => {
       sfx.clear();
       ui.board.classList.add("revealed");
+      burst.finale(size);
     }, REMOVE_MS + 50);
     setTimeout(() => showLevelClear(event.levelClear), REMOVE_MS + REVEAL_MS);
   }

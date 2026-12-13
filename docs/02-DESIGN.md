@@ -107,3 +107,7 @@ level can always be finished.
 
 - The six hidden pictures are lit: a glow around each sun or moon, slopes shaded from above, haze between distances, and one small story in each (a path, a sailing boat, a lit cabin, a gate).
 - Around the board, an inline SVG meadow replaces the two flat hills: a hazy far ridge, a tree line and a flowered foreground. Its colours come from the theme variables, so it turns to night with the sky.
+
+## The match lands
+
+`src/ui/burst.js` draws on a canvas above the board: a spark runs the connecting line, stars and a ring burst from both animals (more as the combo grows), the points float up from the line, and six fireworks go off over an uncovered picture. The combo banner names the run. Reduced motion draws none of it; the line and the tile fade still show the match.
