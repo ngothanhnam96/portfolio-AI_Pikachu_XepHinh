@@ -485,14 +485,16 @@ body::before {
     radial-gradient(closest-side, rgb(255 255 255 / 0.5), transparent) 52% 26% / 180px 70px no-repeat;
   opacity: 0.9;
 }
-body::after {
-  content: ""; position: fixed; left: -10%; right: -10%; bottom: -6%; height: 34%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60% 90% at 20% 100%, var(--hill-1) 60%, transparent 61%),
-    radial-gradient(55% 80% at 75% 100%, var(--hill-1) 60%, transparent 61%),
-    radial-gradient(70% 70% at 50% 120%, var(--hill-2) 60%, transparent 61%);
-  opacity: 0.85;
-}
+.meadow { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(150px, 36vh, 320px); z-index: -1; pointer-events: none; }
+.meadow .far { fill: color-mix(in srgb, var(--hill-1) 45%, var(--sky-2)); }
+.meadow .mid { fill: var(--hill-1); }
+.meadow .near { fill: var(--hill-2); }
+.meadow .trunk { fill: color-mix(in srgb, #7a5232 70%, var(--hill-2)); }
+.meadow .leaf { fill: color-mix(in srgb, var(--hill-2) 82%, #0c3a2a); }
+.meadow .leaf-hi { fill: color-mix(in srgb, var(--hill-1) 80%, var(--sky-3)); }
+.meadow .f1 { fill: color-mix(in srgb, #ffffff 80%, var(--hill-2)); }
+.meadow .f2 { fill: color-mix(in srgb, #ffd34d 80%, var(--hill-2)); }
+.meadow .f3 { fill: color-mix(in srgb, #ff7aa2 75%, var(--hill-2)); }
 
 /* --- HUD: a glossy bar with candy pills ------------------------------------------------------ */
 .hud {
@@ -531,6 +533,7 @@ body::after {
 .action {
   border-radius: 50% !important;
   border: 0 !important;
+  color: #13261a; /* the button stays white in both themes */
   background: linear-gradient(180deg, #ffffff, #e9f3ec) !important;
   box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.1), 0 3px 8px rgb(0 0 0 / 0.12);
   transition: transform 0.12s var(--ease);

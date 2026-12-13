@@ -102,3 +102,8 @@ level can always be finished.
 | Similar animals (🐯 / 🦁) confuse players            | Intended genre difficulty; hint available       |
 | ES modules blocked on `file://`                      | `npm start` serves over http; Pages serves over https |
 | IP: genre classics use licensed characters           | Original name and generic emoji only            |
+
+## Depth in the world
+
+- The six hidden pictures are lit: a glow around each sun or moon, slopes shaded from above, haze between distances, and one small story in each (a path, a sailing boat, a lit cabin, a gate).
+- Around the board, an inline SVG meadow replaces the two flat hills: a hazy far ridge, a tree line and a flowered foreground. Its colours come from the theme variables, so it turns to night with the sky.
