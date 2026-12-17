@@ -1,4 +1,18 @@
-# Nối Thú — Animal Connect
+<p align="center">
+  <img src="docs/banner.svg" alt="Nối Thú" width="100%">
+</p>
+
+<p align="center">
+  <b>A tile-connect puzzle: join two identical animals with a line of at most two bends.</b>
+</p>
+
+<p align="center">
+  <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-3f9a2f?style=flat-square"> <img alt="tests" src="https://img.shields.io/badge/tests-66%20passing-3f9a2f?style=flat-square"> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20modules-f6c445?style=flat-square">
+</p>
+
+<p align="center">
+  <img src="docs/screens/play1.png" alt="A full board of animals" width="88%">
+</p>
 
 An original browser puzzle in the classic **tile-connect** genre (Onet / Shisen-Sho, known in
 Vietnam as "xếp hình nối thú"). Find two identical animals and join them with a line of at
@@ -12,6 +26,15 @@ most **two turns** before the clock runs out. Every level adds a new **gravity**
 - Background **music** while playing (4 original loops) plus sound effects, all synthesised in code
 - Mouse, touch and full keyboard play · light & dark theme
 - Zero dependencies, no build step — pure ES modules
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screens/play1.png" alt="The board"><br><b>The board</b><br><sub>Find two identical tiles that connect.</sub></td>
+    <td width="50%"><img src="docs/screens/play2.png" alt="Connected"><br><b>Connected</b><br><sub>A matched pair disappears.</sub></td>
+  </tr>
+</table>
 
 ## Play
 
