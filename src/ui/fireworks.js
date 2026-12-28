@@ -2,10 +2,13 @@
  * Fireworks over the night sky, on a canvas behind the game. Shells climb from the rooftops,
  * hang, then open in one of five patterns; the spent sparks fall and fade. Additive drawing,
  * one animation frame loop, and nothing at all for players who ask for reduced motion.
+ *
+ * Kept deliberately sparse: one shell every ten to twenty seconds through the evening, and a
+ * steady rather than frantic finale. This is the background to a puzzle, not the subject.
  */
 
 const TAU = Math.PI * 2;
-const MAX_PARTS = 1500;
+const MAX_PARTS = 900;
 const GRAVITY = 190; // px/s² at a 900 px tall sky, scaled with the canvas
 
 const PALETTE = [
@@ -56,10 +59,10 @@ export function createFireworks(canvas, { onBoom = null } = {}) {
     const scale = height / 900;
     if (onBoom) onBoom(power);
     // The flash: a short, bright core.
-    add({ k: "flash", x, y, r: 10 * power * scale, t: 0, life: 0.22, c: colors[0] });
+    add({ k: "flash", x, y, r: 8 * power * scale, t: 0, life: 0.2, c: colors[0] });
 
     if (pattern === "ring") {
-      const count = 54;
+      const count = 34;
       const tilt = rnd(0, TAU);
       for (let i = 0; i < count; i += 1) {
         const a = (i / count) * TAU;
@@ -74,7 +77,7 @@ export function createFireworks(canvas, { onBoom = null } = {}) {
       return;
     }
 
-    const counts = { peony: 90, willow: 64, chrysanth: 120, palm: 34 };
+    const counts = { peony: 54, willow: 40, chrysanth: 70, palm: 22 };
     const count = counts[pattern] || 90;
     for (let i = 0; i < count; i += 1) {
       const a = rnd(0, TAU);
@@ -111,8 +114,8 @@ export function createFireworks(canvas, { onBoom = null } = {}) {
         trail: pattern === "palm" || pattern === "willow",
       });
     }
-    // A handful of crackling glitter in the middle of every shell.
-    for (let i = 0; i < 16; i += 1) {
+    // A little crackling glitter in the middle of every shell.
+    for (let i = 0; i < 7; i += 1) {
       const a = rnd(0, TAU);
       add({
         k: "spark", x, y,
@@ -148,8 +151,10 @@ export function createFireworks(canvas, { onBoom = null } = {}) {
       s.x += s.vx * dt;
       s.y += s.vy * dt;
       s.vy += 30 * dt;
-      // A thin tail of sparks behind the climbing shell.
-      add({ k: "spark", x: s.x + rnd(-1, 1), y: s.y, vx: rnd(-12, 12), vy: rnd(10, 40), g: 0.3, drag: 2.4, r: 1.3, t: 0, life: rnd(0.25, 0.5), c: "#ffdca8", flick: 0.6 });
+      // A thin tail of sparks behind the climbing shell, every other frame or so.
+      if (Math.random() < 0.55) {
+        add({ k: "spark", x: s.x + rnd(-1, 1), y: s.y, vx: rnd(-10, 10), vy: rnd(10, 36), g: 0.3, drag: 2.4, r: 1.2, t: 0, life: rnd(0.22, 0.42), c: "#ffdca8", flick: 0.6 });
+      }
     }
     const popped = shells.filter((s) => s.t >= s.fuse);
     shells = shells.filter((s) => s.t < s.fuse);
@@ -174,7 +179,7 @@ export function createFireworks(canvas, { onBoom = null } = {}) {
   function draw() {
     // Fade what is already drawn without tinting the sky: punch a hole in the old frame.
     ctx.globalCompositeOperation = "destination-out";
-    ctx.fillStyle = "rgba(0,0,0,0.26)";
+    ctx.fillStyle = "rgba(0,0,0,0.3)";
     ctx.fillRect(0, 0, width, height);
     ctx.globalCompositeOperation = "lighter";
 
@@ -185,14 +190,14 @@ export function createFireworks(canvas, { onBoom = null } = {}) {
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
         g.addColorStop(0, p.c);
         g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.globalAlpha = k * 0.9;
+        ctx.globalAlpha = k * 0.6;
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, TAU);
         ctx.fill();
         continue;
       }
-      let alpha = Math.min(1, k * 1.6);
+      let alpha = Math.min(0.82, k * 1.3);
       if (p.flick) alpha *= 1 - p.flick * (0.5 + 0.5 * Math.sin(p.t * 40 + p.x));
       if (alpha <= 0.02) continue;
       ctx.globalAlpha = alpha;
@@ -223,15 +228,15 @@ export function createFireworks(canvas, { onBoom = null } = {}) {
 
     if (now < finaleUntil) {
       if (now >= nextFinale) {
-        const salvo = 1 + Math.floor(rnd(0, 3));
+        const salvo = 1 + Math.floor(rnd(0, 2));
         for (let i = 0; i < salvo; i += 1) {
-          launch({ apex: rnd(height * 0.08, height * 0.5), power: rnd(1, 1.5) });
+          launch({ apex: rnd(height * 0.08, height * 0.5), power: rnd(0.95, 1.3) });
         }
-        nextFinale = now + rnd(170, 420);
+        nextFinale = now + rnd(420, 900);
       }
     } else if (ambient && now >= nextShell) {
-      launch({ power: rnd(0.75, 1.05) });
-      nextShell = now + rnd(2600, 7000);
+      launch({ power: rnd(0.7, 0.95) });
+      nextShell = now + rnd(9000, 20000);
     }
 
     step(dt);
@@ -253,7 +258,7 @@ export function createFireworks(canvas, { onBoom = null } = {}) {
   function setAmbient(on) {
     ambient = Boolean(on) && !still();
     if (ambient) {
-      nextShell = performance.now() + rnd(600, 2200);
+      nextShell = performance.now() + rnd(1500, 5000);
       wake();
     }
   }

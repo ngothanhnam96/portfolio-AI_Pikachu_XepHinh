@@ -121,10 +121,11 @@ midnight on 1 January, in the player's own time zone. It stands outside the boar
 reserves its height, so the puzzle is never covered, and the band thins to one line on a short
 screen and disappears on a very short one.
 
-Shells climb from the rooftops all evening, about one every few seconds, and open in one of
-five patterns (peony, willow, chrysanthemum, palm, ring). Over the last ten seconds the
-numerals move into the sky, one shell a second; at midnight a thirty-six second finale fires
-and the banner reads *Chúc mừng năm mới*. Clearing a board sends up a shell of its own. The
+Shells climb from the rooftops through the evening — one every ten to twenty seconds, kept
+sparse so the sky stays background — and open in one of five patterns (peony, willow,
+chrysanthemum, palm, ring). Over the last ten seconds the numerals move into the sky, one
+shell a second; at midnight a thirty-second finale fires and the banner reads
+*Chúc mừng năm mới*. Clearing a board sends up a shell of its own. The
 sound is a soft thump and a crackle, synthesised like the rest, and it stays silent until the
 player has touched the page and while the game is muted.
 

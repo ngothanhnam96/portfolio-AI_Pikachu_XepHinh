@@ -134,12 +134,14 @@ board, the tiles or the rules; it is all page furniture.
   leaving a tail, then opens into peony, willow, chrysanthemum, palm or ring. Sparks are
   spread evenly over a sphere so a burst looks round rather than like a flat disc; drawing is
   additive and the previous frame is faded with `destination-out`, which leaves trails
-  without tinting the sky. Particles are capped at 1500 and the loop stops itself when the
-  sky is empty.
+  without tinting the sky. Particles are capped at 900 and the loop stops itself when the sky
+  is empty. Rates and densities are deliberately low — one shell every ten to twenty seconds,
+  54 sparks in a peony, sparks drawn at 0.82 alpha at most: the first pass was livelier and
+  pulled the eye off the board, which is the one thing this skin must not do.
 - **`src/ui/nye.js`**: mounts the two SVG layers, drives the clock on a 200 ms interval,
   writes only the fields that changed, and escalates — the band warms at one minute, the
   numerals move into the sky over the last ten seconds with a shell a second, and midnight
-  fires a thirty-six second finale behind a *Chúc mừng năm mới* banner. After the finale it
+  fires a thirty-second finale behind a *Chúc mừng năm mới* banner. After the finale it
   starts counting to the following year.
 
 Two decisions worth keeping:

@@ -11,7 +11,7 @@ import { isMuted, sfx } from "./audio.js";
 import { createFireworks } from "./fireworks.js";
 import { skylineSvg, starsSvg } from "./nightsky.js";
 
-const FINALE_SECONDS = 36;
+const FINALE_SECONDS = 30;
 const FINAL_COUNT = 10; // when the big numerals take over
 
 export function startYearEnd({ root = document } = {}) {
@@ -125,7 +125,7 @@ export function startYearEnd({ root = document } = {}) {
       if (final && parts.total !== lastSecondShell) {
         lastSecondShell = parts.total;
         // One shell a second over the last ten, climbing in size.
-        fireworks.launch({ power: 0.8 + (FINAL_COUNT - parts.total) * 0.06 });
+        fireworks.launch({ power: 0.75 + (FINAL_COUNT - parts.total) * 0.05 });
       }
       // A seconds digit that ticks, so the clock feels alive at a glance.
       replay(fields.seconds, "beat");
@@ -151,7 +151,7 @@ export function startYearEnd({ root = document } = {}) {
 
   return {
     /** Lets the game set off a shell of its own — used when a board is cleared. */
-    cheer(power = 1.1) {
+    cheer(power = 1) {
       fireworks.launch({ power });
     },
     stop() {
