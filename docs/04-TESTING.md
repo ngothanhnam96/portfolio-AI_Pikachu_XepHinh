@@ -4,7 +4,7 @@
 npm test          # node --test, no dependencies
 ```
 
-64 tests across 16 suites, all deterministic (seeded RNG), ~0.3 s.
+81 tests across 20 suites, all deterministic (seeded RNG), ~0.3 s.
 
 | File                | What it proves                                                                   | Spec |
 |---------------------|----------------------------------------------------------------------------------|------|
@@ -14,6 +14,8 @@ npm test          # node --test, no dependencies
 | `moves.test.js`     | Hint pairs really connect, a true deadlock (`abcd/cdab`) is detected and always broken by shuffle | FR-5–FR-7 |
 | `game.test.js`      | Select/deselect/mismatch/no-path, scoring, combo window, time bonus, hint/shuffle limits, more hints from level 4, pause, game over, gravity after match, auto-shuffle on deadlock | FR-2–FR-10 |
 | `scenes.test.js`    | Every background picture is a self-contained SVG (no NaN/undefined, no external refs) with a unique name; levels cycle and redraw identically; every music loop is well formed | FR-11, FR-13 |
+| `countdown.test.js` | The next New Year in local time, the four fields (rounding up, never negative), "just crossed" after midnight, and the `?nye=` demo offset | FR-14 |
+| `nightsky.test.js`  | Stars and the town are self-contained seeded SVG (no NaN/undefined, no external refs), stars stay in frame, the town has houses, lit windows, bulbs, trees and exactly one lit clock tower with a clear plot | FR-14 |
 | `game.test.js` (solver) | An automatic player clears full 9×16 levels for **every gravity mode** over several seeds, plus a portrait board — the game can never strand the player | FR-5 |
 
 ## Browser end-to-end check (v0.1.0)

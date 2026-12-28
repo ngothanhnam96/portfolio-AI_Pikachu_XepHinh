@@ -9,8 +9,12 @@ import { parade, settle } from "./ui/result.js";
 import { sceneFor } from "./ui/scenes.js";
 import { load, save } from "./ui/storage.js";
 import { initAnalytics, track } from "./ui/analytics.js";
+import { startYearEnd } from "./ui/nye.js";
 
 initAnalytics();
+
+// The New Year's Eve page behind the game: sky, town, countdown and fireworks.
+const yearEnd = startYearEnd();
 
 const GRAVITY_LABELS = {
   none: "Đứng yên",
@@ -333,6 +337,8 @@ function onMatch(event) {
       sfx.clear();
       ui.board.classList.add("revealed");
       burst.finale(size);
+      // A shell goes up over the town as well, so a cleared board joins the night.
+      yearEnd?.cheer(1.2);
     }, REMOVE_MS + 50);
     setTimeout(() => showLevelClear(event.levelClear), REMOVE_MS + REVEAL_MS);
   }

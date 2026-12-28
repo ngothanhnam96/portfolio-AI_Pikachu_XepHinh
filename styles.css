@@ -444,8 +444,6 @@ svg.i { flex: none; vertical-align: -0.2em; }
   --sky-1: #7fd0ff;
   --sky-2: #bdf0d2;
   --sky-3: #fff3c4;
-  --hill-1: #7ccf6a;
-  --hill-2: #4fae5a;
   --tile-top: #fffdf7;
   --tile-bottom: #f5e6c6;
   --tile-thick: #c9a466;
@@ -459,7 +457,6 @@ svg.i { flex: none; vertical-align: -0.2em; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --sky-1: #0b1640; --sky-2: #1c2f63; --sky-3: #2b3f72;
-    --hill-1: #1d4a35; --hill-2: #143626;
     --tile-top: #3a4d43; --tile-bottom: #26352d; --tile-thick: #0f1a14; --tile-gloss: rgba(255, 255, 255, 0.28);
     --tray: rgba(10, 20, 40, 0.45);
     --pill: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.05));
@@ -467,34 +464,13 @@ svg.i { flex: none; vertical-align: -0.2em; }
 }
 :root[data-theme="dark"] {
   --sky-1: #0b1640; --sky-2: #1c2f63; --sky-3: #2b3f72;
-  --hill-1: #1d4a35; --hill-2: #143626;
   --tile-top: #3a4d43; --tile-bottom: #26352d; --tile-thick: #0f1a14; --tile-gloss: rgba(255, 255, 255, 0.28);
   --tray: rgba(10, 20, 40, 0.45);
   --pill: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.05));
 }
 
-/* --- a living sky: gradient, drifting cloud puffs and rolling hills ------------------------- */
-body { background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 58%, var(--sky-3) 100%); }
-body::before {
-  content: ""; position: fixed; inset: -10% -20%; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(closest-side, rgb(255 255 255 / 0.85), transparent) 8% 18% / 220px 90px no-repeat,
-    radial-gradient(closest-side, rgb(255 255 255 / 0.75), transparent) 30% 10% / 300px 110px no-repeat,
-    radial-gradient(closest-side, rgb(255 255 255 / 0.7), transparent) 72% 16% / 260px 100px no-repeat,
-    radial-gradient(closest-side, rgb(255 255 255 / 0.6), transparent) 92% 30% / 200px 80px no-repeat,
-    radial-gradient(closest-side, rgb(255 255 255 / 0.5), transparent) 52% 26% / 180px 70px no-repeat;
-  opacity: 0.9;
-}
-.meadow { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(150px, 36vh, 320px); z-index: -1; pointer-events: none; }
-.meadow .far { fill: color-mix(in srgb, var(--hill-1) 45%, var(--sky-2)); }
-.meadow .mid { fill: var(--hill-1); }
-.meadow .near { fill: var(--hill-2); }
-.meadow .trunk { fill: color-mix(in srgb, #7a5232 70%, var(--hill-2)); }
-.meadow .leaf { fill: color-mix(in srgb, var(--hill-2) 82%, #0c3a2a); }
-.meadow .leaf-hi { fill: color-mix(in srgb, var(--hill-1) 80%, var(--sky-3)); }
-.meadow .f1 { fill: color-mix(in srgb, #ffffff 80%, var(--hill-2)); }
-.meadow .f2 { fill: color-mix(in srgb, #ffd34d 80%, var(--hill-2)); }
-.meadow .f3 { fill: color-mix(in srgb, #ff7aa2 75%, var(--hill-2)); }
+/* --- the sky and the land behind the game live in the year-end section at the end of this
+       file: a New Year's Eve night, a sleeping town and a countdown. ------------------------ */
 
 /* --- HUD: a glossy bar with candy pills ------------------------------------------------------ */
 .hud {
@@ -763,4 +739,202 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .parade span, .tally div { animation: none !important; }
   .panel .stamp { animation: none !important; transform: rotate(-4deg); }
+}
+
+/* =====================================================================================
+   YEAR-END SKIN — the page around the board, not the board itself
+
+   The puzzle keeps its bright tiles and its hidden pictures; everything behind and around
+   them becomes New Year's Eve: a starlit sky, a town with its lights on and a clock tower
+   near midnight, a countdown along the bottom, and fireworks when the year turns. The
+   board, the tile faces and the rules are untouched.
+   ===================================================================================== */
+
+:root {
+  --night-1: #050a24;
+  --night-2: #0e1750;
+  --night-3: #27215f;
+  --glow-warm: #c2592c;
+  --gold: #ffcf5c;
+  --gold-soft: #ffe6a8;
+  --gold-deep: #c9871a;
+  --nye-band: 104px;
+}
+
+body {
+  color: var(--text);
+  background:
+    linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 46%, var(--night-3) 78%, #3a2a5e 100%);
+  background-color: var(--night-1);
+}
+
+/* The moon, high on the right, and the warm haze a lit-up town throws onto the clouds. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 13%, rgb(255 246 214 / 0.95) 0 1.1vmin, rgb(255 244 205 / 0.35) 0 1.9vmin, rgb(255 240 200 / 0) 60%),
+    radial-gradient(closest-side, rgb(255 236 198 / 0.14), transparent) 82% 13% / 46vmin 46vmin no-repeat,
+    radial-gradient(closest-side, rgb(180 200 255 / 0.1), transparent) 24% 20% / 70vw 30vh no-repeat,
+    radial-gradient(130% 70% at 50% 108%, rgb(194 89 44 / 0.5), rgb(194 89 44 / 0) 70%);
+}
+
+.nightsky, .sky-fx {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+}
+.nightsky .stars { position: absolute; top: 0; left: 0; width: 100%; height: min(78vh, 760px); }
+.nightsky .town { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(190px, 44vh, 400px); }
+
+/* --- stars -------------------------------------------------------------------------------- */
+.stars .st { fill: #ffffff; animation: twinkle 3.6s ease-in-out var(--d, 0s) infinite; }
+.stars .s0 { opacity: 0.9; }
+.stars .s1 { opacity: 0.6; }
+.stars .s2 { opacity: 0.35; }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.stars .shoot {
+  stroke: #ffffff; stroke-width: 1.6; stroke-linecap: round; fill: none;
+  stroke-dasharray: 26 80; stroke-dashoffset: 106; opacity: 0;
+  animation: shoot 16s linear var(--d, 0s) infinite;
+}
+@keyframes shoot {
+  0% { stroke-dashoffset: 106; opacity: 0; }
+  2% { opacity: 0.9; }
+  7% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* --- the town ----------------------------------------------------------------------------- */
+.town .ridge-far { fill: #141a4a; }
+.town .haze { fill: rgb(120 140 220 / 0.07); }
+.town .wall { fill: #0b0f2c; }
+.town .roof { fill: #06091f; }
+.town .win { animation: window-flicker 7s ease-in-out var(--d, 0s) infinite; }
+.town .win.off { fill: rgb(255 255 255 / 0.05); animation: none; }
+@keyframes window-flicker { 0%, 100% { opacity: 1; } 46% { opacity: 0.72; } 52% { opacity: 0.95; } }
+.town .wire { stroke: rgb(255 255 255 / 0.18); stroke-width: 1.1; fill: none; }
+.town .bulb { animation: bulb 2.4s ease-in-out var(--d, 0s) infinite; }
+@keyframes bulb { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+.town .ridge-near { fill: #03040f; }
+.town .tree { stroke: #03040f; stroke-width: 2.4; fill: none; }
+.town .tree-top { fill: #03040f; }
+.town .clock-glow { fill: rgb(255 206 112 / 0.16); }
+.town .clock-face { fill: #fff2cf; }
+.town .clock-rim { fill: none; stroke: var(--gold-deep); stroke-width: 2.4; }
+.town .clock-tick, .town .clock-pin { fill: #3a2a10; }
+.town .clock-hand { stroke: #2a1d08; stroke-width: 3; stroke-linecap: round; }
+.town .clock-hand.thin { stroke-width: 2; }
+.town .spire { fill: var(--gold); }
+
+/* --- the HUD and the board, pitched for night ----------------------------------------------- */
+.hud {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.93), rgb(244 248 255 / 0.78));
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.4), inset 0 -1px 0 rgb(255 255 255 / 0.6);
+  border-bottom: 1px solid rgb(255 207 92 / 0.55);
+}
+.brand { color: #a9611c; text-shadow: 0 1px 0 rgb(255 255 255 / 0.9); }
+.timer-fill {
+  background:
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.26) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, #ffe7a0, #e0962a);
+  background-size: 22px 22px, auto;
+}
+.stage { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px) + var(--nye-band)); }
+.board { filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.45)); }
+
+/* --- the countdown band --------------------------------------------------------------------- */
+.nye {
+  position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 2; pointer-events: none;
+  margin: 0; padding: 8px 20px 10px;
+  display: grid; justify-items: center; gap: 2px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgb(10 16 44 / 0.72), rgb(6 10 30 / 0.78));
+  border: 1px solid rgb(255 207 92 / 0.38);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+.nye-head {
+  margin: 0; font-size: 0.78rem; letter-spacing: 0.02em;
+  color: rgb(255 240 210 / 0.78);
+}
+.nye-year { color: var(--gold); font-weight: 600; font-size: 0.92rem; }
+.nye-clock { display: flex; align-items: flex-start; gap: 2px; }
+.nye-seg { display: grid; justify-items: center; min-width: 2.6em; }
+.nye-seg b {
+  font-size: clamp(1.4rem, 4.4vw, 2.1rem); font-weight: 600; line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-soft);
+  text-shadow: 0 0 16px rgb(255 180 60 / 0.5);
+}
+.nye-seg small { font-size: 0.64rem; color: rgb(220 228 255 / 0.6); letter-spacing: 0.04em; }
+.nye-colon {
+  font-size: clamp(1.1rem, 3.4vw, 1.6rem); line-height: 1.2; color: rgb(255 207 92 / 0.5);
+  padding-top: 0.08em;
+}
+.nye-seg b.beat { animation: nye-beat 0.9s var(--ease); }
+@keyframes nye-beat { from { transform: translateY(-2px) scale(1.12); color: #fff; } }
+
+/* The last minute: the band warms up. The last ten seconds: numerals fill the sky, so the
+   band steps back and lets them. */
+.nye { transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), border-color 0.4s; }
+.nye.soon { border-color: rgb(255 207 92 / 0.85); box-shadow: 0 10px 34px rgb(255 160 60 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.16); }
+.nye.final { opacity: 0.6; transform: translateX(-50%) scale(0.93); }
+.nye.party .nye-clock { display: none; }
+.nye.party .nye-head { font-size: 1rem; color: var(--gold-soft); }
+
+.nye-big {
+  position: fixed; left: 50%; top: calc(var(--hud-actual, var(--hud-height)) + 4vh);
+  transform: translateX(-50%);
+  z-index: 1; pointer-events: none;
+  font-size: clamp(6rem, 24vh, 15rem); font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 233 180 / 0.9);
+  text-shadow: 0 0 60px rgb(255 160 50 / 0.65), 0 0 18px rgb(255 220 150 / 0.6);
+  mix-blend-mode: screen;
+}
+.nye-big:empty { display: none; }
+.nye-big.pop { animation: big-pop 0.9s var(--ease); }
+@keyframes big-pop { from { transform: translateX(-50%) scale(1.5); opacity: 0.2; } }
+
+.nye-banner {
+  position: fixed; left: 50%; top: calc(var(--hud-actual, var(--hud-height)) + 8vh);
+  transform: translateX(-50%);
+  z-index: 2; pointer-events: none; white-space: nowrap;
+  font-size: clamp(1.6rem, 6vw, 3.6rem); font-weight: 600; letter-spacing: 0.01em;
+  color: var(--gold-soft);
+  text-shadow: 0 0 40px rgb(255 150 40 / 0.7), 0 2px 0 rgb(120 60 0 / 0.5);
+  animation: banner-in 0.7s var(--ease) both;
+}
+.nye-banner:empty { display: none; }
+
+/* The toast and the dimmed overlay belong to the night as well. */
+.toast { bottom: calc(16px + var(--nye-band) + env(safe-area-inset-bottom, 0px)); }
+.overlay { background: color-mix(in srgb, #050a24 64%, transparent); }
+@keyframes banner-in { from { opacity: 0; transform: translate(-50%, 18px) scale(0.9); } }
+
+@media (max-width: 520px) {
+  :root { --nye-band: 92px; }
+  .nye { padding: 6px 12px 8px; border-radius: 16px; }
+  .nye-seg { min-width: 2.3em; }
+}
+/* On a short screen the board needs every pixel: the clock steps down to one line. */
+@media (max-height: 620px) {
+  :root { --nye-band: 54px; }
+  .nye { padding: 4px 14px 5px; }
+  .nye-head, .nye-seg small { display: none; }
+  .nye.party .nye-head { display: block; font-size: 0.9rem; }
+  .nye-seg b { font-size: 1.15rem; }
+  .nye-seg { min-width: 1.9em; }
+}
+@media (max-height: 430px) {
+  :root { --nye-band: 0px; }
+  .nye { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars .st, .stars .shoot, .town .win, .town .bulb { animation: none !important; }
+  .stars .shoot { display: none; }
+  .nye-seg b.beat, .nye-big.pop, .nye-banner { animation: none !important; }
+  .nye { transition: none !important; }
 }

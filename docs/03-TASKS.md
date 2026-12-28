@@ -17,6 +17,8 @@
 | T-11 | Static dev server, CI workflow, GitHub Pages deploy            | NFR-1, NFR-7     | ✅ |
 | T-15 | Background pictures per level, reveal on clear (v0.2.0)        | FR-13            | ✅ |
 | T-16 | Background music while playing + music toggle (v0.2.0)         | FR-11, FR-12     | ✅ |
+| T-17 | Year-end page: night sky + town backdrop, countdown band (v0.3.0) | FR-14          | ✅ |
+| T-18 | Canvas fireworks: climbing shells, five patterns, midnight finale | FR-14          | ✅ |
 | T-12 | Online leaderboard                                             | —                | ⏭ |
 | T-13 | Custom tile packs (fruits, vehicles, user images)              | —                | ⏭ |
 | T-14 | Daily seeded challenge (same board for everyone)               | —                | ⏭ |

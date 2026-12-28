@@ -97,6 +97,15 @@ export const sfx = {
       tone(semitone(392, step), 0.3, { type: "sawtooth", gain: 0.05, delay: i * 0.18 }),
     );
   },
+  /** A shell opening overhead: a soft thump, then a short crackle above it. */
+  firework(power = 1) {
+    const strength = Math.min(1.4, Math.max(0.6, power));
+    tone(70 * strength, 0.36, { type: "sine", gain: 0.05 * strength });
+    tone(130 * strength, 0.18, { type: "triangle", gain: 0.03 });
+    for (let i = 0; i < 5; i += 1) {
+      tone(1400 + Math.random() * 1600, 0.05, { type: "triangle", gain: 0.012, delay: 0.08 + i * 0.045 });
+    }
+  },
 };
 
 // Background music -------------------------------------------------------------------------

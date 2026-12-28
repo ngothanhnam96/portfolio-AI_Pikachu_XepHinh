@@ -106,7 +106,7 @@ level can always be finished.
 ## Depth in the world
 
 - The six hidden pictures are lit: a glow around each sun or moon, slopes shaded from above, haze between distances, and one small story in each (a path, a sailing boat, a lit cabin, a gate).
-- Around the board, an inline SVG meadow replaces the two flat hills: a hazy far ridge, a tree line and a flowered foreground. Its colours come from the theme variables, so it turns to night with the sky.
+- Around the board, the page is New Year's Eve (see below); it replaced the daytime meadow that stood there in v0.2.0.
 
 ## The match lands
 
@@ -115,3 +115,39 @@ level can always be finished.
 ## Result cards
 
 `src/ui/result.js` supplies both cards. A cleared level shows the picture, five hopping animals, then the time bonus, total and next gravity one row at a time while the numbers count up, under one fall of confetti. Time up shows the same animals dozing and stamps a new record. Reduced motion shows each card finished and still.
+
+## The year-end page (v0.3.0)
+
+The request was a new look for the page **around** the game — a year-end countdown and
+fireworks when the year turns — with the puzzle itself left alone. So nothing here touches the
+board, the tiles or the rules; it is all page furniture.
+
+- **`src/core/countdown.js`** (pure): when the next New Year falls in the player's own time
+  zone, how far away it is in days/hours/minutes/seconds, whether the page was opened just
+  after midnight, and the `?nye=` demo offset. Being pure, the whole clock is unit-tested —
+  including the awkward cases (a second past midnight still counts down, to the year after).
+- **`src/ui/nightsky.js`** (pure): the backdrop as SVG strings, seeded so the town is always
+  the same town — stars thinning towards the rooftops, houses with three roof kinds and lit
+  windows, strings of festival bulbs between roofs, a clock tower whose hands hold at 23:58,
+  and a near ridge of trees. No image files.
+- **`src/ui/fireworks.js`**: a canvas behind everything. A shell climbs from the rooftops
+  leaving a tail, then opens into peony, willow, chrysanthemum, palm or ring. Sparks are
+  spread evenly over a sphere so a burst looks round rather than like a flat disc; drawing is
+  additive and the previous frame is faded with `destination-out`, which leaves trails
+  without tinting the sky. Particles are capped at 1500 and the loop stops itself when the
+  sky is empty.
+- **`src/ui/nye.js`**: mounts the two SVG layers, drives the clock on a 200 ms interval,
+  writes only the fields that changed, and escalates — the band warms at one minute, the
+  numerals move into the sky over the last ten seconds with a shell a second, and midnight
+  fires a thirty-six second finale behind a *Chúc mừng năm mới* banner. After the finale it
+  starts counting to the following year.
+
+Two decisions worth keeping:
+
+- **The band takes its own space.** `--nye-band` is added to the stage's bottom padding, and
+  `availableArea()` already measures that padding, so the board shrinks to fit the countdown
+  instead of hiding behind it. On a short screen the band drops its labels; under 430 px tall
+  it goes away and the variable goes to zero.
+- **Nothing starts on its own.** Fireworks are skipped entirely under `prefers-reduced-motion`,
+  the ambient loop pauses when the tab is hidden, and the boom is silent until the player has
+  touched the page, so no audio context is opened behind their back.

@@ -1,7 +1,7 @@
 # 🎬 Nối Thú: Presentation Script
 
 A script for showing the tile-connect puzzle to a customer, in a live demo or a screen-recorded
-video. It runs about **3 minutes**. Shorter versions for a quick pitch or a social post are at
+video. It runs about **3 minutes 20 seconds**. Shorter versions for a quick pitch or a social post are at
 the end.
 
 > **Live link:** https://ngothanhnam96.github.io/portfolio-AI_Pikachu_XepHinh/
@@ -19,10 +19,12 @@ the end.
 - [ ] Pick the two gravity modes you will show. "Fall" reads best first; "split from the centre"
       is the one that gets the reaction.
 - [ ] Have a phone ready — the board turns to 16 × 9 in portrait, which is worth showing.
+- [ ] Open a third tab on `…/?nye=20`, so the midnight countdown and the firework finale are
+      twenty seconds away whenever you want them. Do not open it early, or the show will be over.
 
 ---
 
-## Main script (≈ 3 min)
+## Main script (≈ 3 min 20 s)
 
 ### Scene 1: The hook (0:00 – 0:20)
 
@@ -77,7 +79,25 @@ the outside edge.
 
 ---
 
-### Scene 5: Proven solvable (2:15 – 2:40)
+### Scene 4b: Midnight (2:15 – 2:35)
+
+**Action:** switch to the `?nye=20` tab and let the clock run down. Say this over the fireworks.
+
+**Say (EN):**
+> "The page around the board is New Year's Eve — the town's lights are on, the clock tower is
+> at two minutes to twelve, and the band at the bottom counts down to midnight in the player's
+> own time zone. At zero the sky goes up. It is a seasonal skin: the puzzle underneath is
+> untouched, and the same hook works for Tết, a festival or a campaign launch date."
+
+**Say (VI):**
+> "Khung nền quanh bàn chơi là đêm giao thừa — phố lên đèn, tháp đồng hồ chỉ gần mười hai giờ,
+> và dải đếm ngược phía dưới chạy tới thời khắc giao thừa theo giờ máy người chơi. Tới số 0,
+> pháo hoa nổ. Đây là lớp áo theo mùa: luật chơi không đổi, và có thể đổi thành Tết hay ngày
+> ra mắt chiến dịch."
+
+---
+
+### Scene 5: Proven solvable (2:35 – 3:00)
 
 **Say:**
 > "The hard part of this genre is not the path finder, it is knowing the board can actually be
@@ -88,7 +108,7 @@ the outside edge.
 
 ---
 
-### Scene 6: Phone, keyboard and close (2:40 – 3:00)
+### Scene 6: Phone, keyboard and close (3:00 – 3:20)
 
 **On screen:** the phone with the 16 × 9 board; then play a move with the arrow keys and Enter.
 
@@ -111,10 +131,11 @@ Use these when the customer asks questions.
 | "Is this a clone?" | No. It uses the tile-connect rule, which is a genre, with its own animals, art, gravity modes, hidden scenes and music. |
 | "Can we use our own tiles?" | Yes. The animals and the hidden scenes are data and drawing code; brand icons drop in without touching the rules. |
 | "Does the board ever get stuck?" | No. If no legal move remains it shuffles itself, and the solver tests prove levels can be cleared in every gravity mode. |
+| "Can it be seasonal?" | It already is: the page around the board is a New Year's Eve night with a live countdown and fireworks at midnight. The skin is separate from the game, so Tết, a festival or a launch date is a change to one module. |
 | "Any image or sound files?" | None. Tiles and the hidden pictures are SVG drawn in code; the four music loops and the effects are Web Audio. |
 | "Does it work on a phone?" | Yes — the board turns to 16 × 9 in portrait. |
 | "Is it keyboard accessible?" | Yes, fully: arrows to move, Enter or Space to select. |
-| "How do we know it works?" | 66 automated tests, including the solver that clears whole levels in all nine modes. |
+| "How do we know it works?" | 81 automated tests, including the solver that clears whole levels in all nine modes. |
 
 ---
 

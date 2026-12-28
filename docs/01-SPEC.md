@@ -33,6 +33,7 @@ The level is cleared when the board is empty. The run ends when the timer reache
 | FR-11 | Pause / resume, sound on / off, background music on / off (music plays only while a level is being played). |
 | FR-12 | Keyboard play: arrows move a cursor, Enter/Space select, H hint, S shuffle, P pause, M sound, N music. |
 | FR-13 | Each level hides a **background picture** behind the tiles. It shows through as tiles are removed and is fully revealed, with its name, when the level is cleared. |
+| FR-14 | The page **around** the board is a New Year's Eve night: a countdown to midnight on 1 January in the player's time zone, fireworks through the evening, and a finale with a greeting when the year turns. It must not cover the board, must not change the rules, and must fall silent and still when the player asks for reduced motion. |
 
 ## Non-functional requirements
 
