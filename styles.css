@@ -97,8 +97,9 @@ svg.i { flex: none; vertical-align: -0.2em; }
   gap: 8px 18px;
   min-height: var(--hud-height);
   padding: calc(8px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  backdrop-filter: blur(6px);
 }
 
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 1.15rem; }
@@ -300,11 +301,6 @@ svg.i { flex: none; vertical-align: -0.2em; }
 
 /* Overlays ------------------------------------------------------------------------------- */
 
-/* The only frosted layer left. Safari composites the fixed sky behind the page as one layer,
-   so a backdrop-filter sitting on top of it softens the whole sky, not just the strip behind
-   the panel -- the HUD, the tray and the countdown band therefore carry their own background
-   instead. The overlay covers the viewport, so there is no edge for that to show at, and it
-   needs the -webkit- prefix for Safari before 18. */
 .overlay {
   position: fixed;
   inset: 0;
@@ -313,7 +309,6 @@ svg.i { flex: none; vertical-align: -0.2em; }
   place-items: center;
   padding: 16px;
   background: color-mix(in srgb, var(--bg-2) 55%, transparent);
-  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
 .overlay:not(.open) { display: none; }
@@ -482,6 +477,7 @@ svg.i { flex: none; vertical-align: -0.2em; }
   background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--surface) 70%, transparent));
   border-bottom: 0;
   box-shadow: 0 6px 24px rgb(0 40 20 / 0.12), inset 0 -1px 0 rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(14px) saturate(1.4);
 }
 .brand { font-size: 1.35rem; font-weight: 600; color: #e8632c; text-shadow: 0 2px 0 rgb(255 255 255 / 0.9); }
 .stats div {
@@ -527,6 +523,7 @@ svg.i { flex: none; vertical-align: -0.2em; }
   content: ""; position: absolute; inset: calc(var(--tile-size, 40px) - 14px); z-index: -1; border-radius: 28px;
   background: linear-gradient(180deg, var(--tray), color-mix(in srgb, var(--tray) 60%, transparent));
   box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 24px 60px rgb(20 70 40 / 0.28);
+  backdrop-filter: blur(10px);
 }
 
 /* --- glossy 3D candy tiles -------------------------------------------------------------------- */
@@ -610,7 +607,7 @@ svg.i { flex: none; vertical-align: -0.2em; }
 }
 
 /* --- title & result cards: glossy, bouncy ------------------------------------------------------ */
-.overlay { background: color-mix(in srgb, var(--sky-1) 25%, rgb(0 30 20 / 0.35)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.overlay { background: color-mix(in srgb, var(--sky-1) 25%, rgb(0 30 20 / 0.35)); backdrop-filter: blur(6px); }
 .panel {
   position: relative;
   border-radius: 24px;
@@ -851,9 +848,10 @@ body::before {
   margin: 0; padding: 8px 20px 10px;
   display: grid; justify-items: center; gap: 2px;
   border-radius: 20px;
-  background: linear-gradient(180deg, rgb(10 16 44 / 0.88), rgb(6 10 30 / 0.92));
+  background: linear-gradient(180deg, rgb(10 16 44 / 0.72), rgb(6 10 30 / 0.78));
   border: 1px solid rgb(255 207 92 / 0.38);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(8px);
   text-align: center;
 }
 .nye-head {
